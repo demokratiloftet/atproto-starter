@@ -9,7 +9,7 @@ This is a clean slate. It gives you a working dev setup, production build, Docke
 Requires Node.js 24.17.x and pnpm 11.8.0.
 
 ```sh
-git clone <this-repo> my-app
+git clone https://github.com/demokratiloftet/atproto-starter.git my-app
 cd my-app
 pnpm install
 pnpm dev
