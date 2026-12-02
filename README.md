@@ -25,16 +25,28 @@ pnpm build         # production build
 pnpm start         # run the production build
 pnpm test          # run tests
 pnpm typecheck     # type check
-pnpm lint          # lint
 pnpm format        # format
 pnpm format:check  # check formatting without changing files
 ```
 
 ## Connecting to a PDS
 
-Copy `.env.example` to `.env` and set `PDS_URL` to the Personal Data Server you want to use. Without one, the app still runs — it just reports PDS as not configured.
+The template defaults to [atproto-sandbox](https://github.com/demokratiloftet/atproto-sandbox),
+a disposable PDS/PLC that runs on your laptop. Two-step setup:
 
-For local development, run a PDS using `atproto-sandbox` and point `PDS_URL` at it.
+1. **Start the sandbox** in a separate terminal (clone atproto-sandbox,
+   `pnpm run up`). Wait for `pnpm run verify` to go green.
+2. **Copy the env file and run**: `cp .env.example .env && pnpm dev`.
+   Open <http://127.0.0.1:5173>. The PDS indicator should read
+   `available`.
+
+To use a different PDS, change `PDS_URL` in `.env`. Any AT Protocol PDS
+works.
+
+The template deliberately ships without authentication. Pick the mechanism
+that fits your app — raw `com.atproto.server.createSession`,
+[`@atproto/oauth-client-node`](https://www.npmjs.com/package/@atproto/oauth-client-node),
+or an OIDC-based flow — and wire it into `server/app.ts`.
 
 ## Project layout
 
