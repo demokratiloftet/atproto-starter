@@ -32,6 +32,13 @@ function App() {
           Data Server.
         </p>
       )}
+      {pds === "unavailable" && (
+        <p className="hint">
+          The PDS at <code>PDS_URL</code> did not respond. If you are using the
+          default, start <code>atproto-sandbox</code> with{" "}
+          <code>pnpm run up</code>.
+        </p>
+      )}
     </main>
   );
 }

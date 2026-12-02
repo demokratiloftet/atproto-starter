@@ -38,7 +38,11 @@ export function createApp(
       const url = new URL(req.url ?? "/", "http://localhost");
 
       if (url.pathname === "/health") {
-        json(200, { status: "ok", revision: options.revision ?? "local" });
+        json(200, {
+          status: "ok",
+          name: options.appName ?? "atproto-starter",
+          revision: options.revision ?? "local",
+        });
         return;
       }
 
